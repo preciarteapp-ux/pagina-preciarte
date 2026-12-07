@@ -20,7 +20,9 @@ const MENSAL = [
 ];
 const ANUAL = [
   'Tudo do plano mensal',
-  'Economia de 63% em relação ao mensal',
+  // 12 x 13,99 = 167,88 contra 478,80 (12 meses do mensal de 39,90) = 65%.
+  // O numero sai da conta; mexeu no preco, refaz esta linha junto.
+  'Economia de 65% em relação ao mensal',
   'Edição de imagens com IA',
   'Suporte prioritário',
 ];
@@ -55,10 +57,10 @@ const PrecosLP7 = () => (
               </span>
               <h3 className={`${T.h3} text-white mt-5`}>Plano Anual</h3>
               <p className="font-lp7 font-semibold text-[42px] lg:text-[52px] tracking-[-0.03em] text-white mt-2">
-                R$ 14,91
+                R$ 13,99
                 <span className="text-2xl font-medium text-white/80">/mês</span>
               </p>
-              <p className={`${T.small} text-white/55`}>ou R$ 139,90 à vista no plano anual</p>
+              <p className={`${T.small} text-white/55`}>ou R$ 147,90 à vista no plano anual</p>
 
               <ul className="mt-7 space-y-3">
                 {ANUAL.map((it) => (
