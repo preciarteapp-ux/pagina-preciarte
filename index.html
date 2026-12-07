@@ -3,7 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--
+      O favicon era 1024x1024 e pesava 1,4 MB — para um icone de 16px na aba.
+      Baixava em TODA visita de TODA pagina e, num 4G, comia uns sete segundos
+      da banda antes do primeiro texto aparecer. Agora e 256x256 com 25 KB,
+      que ainda cobre o campo "logo" do schema em SEOHead.tsx.
+    -->
     <link rel="icon" href="/favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="canonical" href="https://lp.preciarte.com.br/" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

@@ -31,7 +31,9 @@ export const T = {
   body: 'font-ntbody font-normal text-[16px] lg:text-[18px] leading-[1.65]',
   small: 'font-ntbody font-normal text-[14px] lg:text-[15px] leading-[1.6]',
   chip: 'font-ntbody font-medium text-[13px] lg:text-[14px]',
-  cap: 'font-nt font-bold text-[11px] tracking-[0.14em] uppercase',
+  // 12px e nao 11: em caixa alta e com tracking, 11px no celular ja e
+  // leitura forcada, e estes rotulos carregam o desconto e a secao.
+  cap: 'font-nt font-bold text-[12px] tracking-[0.14em] uppercase',
 };
 
 /* ── Reveal com stagger ───────────────────────────────────── */

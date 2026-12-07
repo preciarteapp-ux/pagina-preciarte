@@ -23,7 +23,7 @@ const Footer = () => (
               target="_blank"
               rel="noopener noreferrer"
               aria-label={label}
-              className="inline-flex items-center justify-center w-[42px] h-[42px] rounded-full border border-white/12 text-white/65 transition-colors hover:border-white/35 hover:text-white"
+              className="inline-flex items-center justify-center w-[46px] h-[46px] rounded-full border border-white/12 text-white/65 transition-colors hover:border-white/35 hover:text-white"
             >
               <Icon icon={icon} width={19} />
             </a>

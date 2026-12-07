@@ -46,7 +46,7 @@ const Hero = () => {
       <div className="relative max-w-nt-container mx-auto px-5 lg:px-8 pt-[70px] pb-16 lg:pb-24">
         <nav className="flex items-center justify-between h-[62px] rounded-full border border-nt-ouro/20 bg-nt-ouro/[0.04] backdrop-blur-md px-5 lg:px-6">
           <span className="font-nt font-extrabold text-[18px] text-white">PreciArte</span>
-          <CTAButton href="#planos" tone="dark" external={false} trackId="black1-nav" className="!h-[40px] !px-5 !text-[13px]">
+          <CTAButton href="#planos" tone="dark" external={false} trackId="black1-nav" className="!h-[44px] !px-5 !text-[13px]">
             Ver a oferta
           </CTAButton>
         </nav>

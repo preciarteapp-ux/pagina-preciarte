@@ -27,7 +27,7 @@ const BarraFixa = () => {
           Pegar a oferta de Natal
           <Icon icon="solar:arrow-right-linear" width={17} />
         </a>
-        <p className="text-center font-ntbody text-[11.5px] text-white/60 mt-[7px]">
+        <p className="text-center font-ntbody text-[12.5px] text-white/60 mt-[7px]">
           Acesso na hora, direto do celular
         </p>
       </div>
