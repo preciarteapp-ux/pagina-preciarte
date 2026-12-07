@@ -16,23 +16,45 @@ import {
  * O desconto aparece só aqui. Repetir no hero, na barra e no rodapé é
  * o que faz página de oferta parecer infoproduto.
  */
-const ANUAL = [
-  'As treze áreas do sistema, sem função bloqueada',
-  'Catálogo público, pedidos, financeiro e estoque',
-  // Nao cita Edicao IA nem IA Assistente: as duas sairam do ar em 02/12/2026
-  // (commit 2743e2e do app, rotas redirecionando). Vender funcao que a pessoa
-  // nao vai achar quando entrar e pior do que ter um item a menos na lista.
-  'Proposta em PDF com a sua logo e a sua chave PIX',
-  'Suporte prioritário por WhatsApp',
-  'Doze meses garantidos no preço de Natal',
+/**
+ * O que vai no card: as funções MAIS USADAS, na ordem do uso real.
+ *
+ * Esta lista não foi escrita para a página — ela é a mesma de `/planos`
+ * dentro do app (`src/pages/Planos.tsx` do rosa-precifica-facil), e a ordem
+ * veio de medição em 01/12/2026, entre assinantes que usaram nos últimos
+ * 30 dias: Itens de Venda 318 · Financeiro 276 · Pedidos 271 · Clientes 263
+ * · Materiais 221 · Estoque 168 · Catálogo 107.
+ *
+ * Por isso ela ganha da lista anterior, que falava em "as treze áreas do
+ * sistema": "treze áreas" é número de menu, não é o que a pessoa vai fazer.
+ * Aqui cada linha é uma coisa que ela reconhece do próprio dia.
+ *
+ * Nenhuma cita Edição IA ou IA Assistente: as duas saíram do ar em
+ * 02/12/2026, e vender função que a pessoa não acha depois de entrar é pior
+ * do que ter um item a menos.
+ *
+ * Mudou no app? Mudar aqui junto — são a mesma promessa em dois lugares.
+ */
+const NO_CARD = [
+  'Preço certo de cada produto, com o custo real',
+  'Controle financeiro e o lucro do mês',
+  'Pedidos e orçamentos com PDF para o cliente',
+  'Cadastro de clientes com histórico de compras',
+  'Materiais e estoque sempre atualizados',
+  'Catálogo online',
 ];
 
-const MENSAL = [
-  'As treze áreas do sistema',
-  'Catálogo público, pedidos e financeiro',
-  'Suporte por WhatsApp',
-  'Sem fidelidade, cancele quando quiser',
-];
+/**
+ * Os dois planos abrem o mesmo sistema, então a lista é a mesma — o que muda
+ * é só como se paga, e isso já está no preço, no selo de desconto e na linha
+ * de economia. Inventar diferença de função entre eles seria mentir para dar
+ * motivo ao anual.
+ *
+ * A única linha exclusiva é a do anual, e ela é verdade por ser anual: o
+ * preço da campanha fica travado por doze meses.
+ */
+const ANUAL = [...NO_CARD, 'Doze meses garantidos no preço de Natal'];
+const MENSAL = NO_CARD;
 
 const Precos = () => (
   <section id="planos" className="relative overflow-hidden bg-nt-pinho pt-[72px] lg:pt-[120px] pb-[72px] lg:pb-[120px]">
@@ -86,6 +108,12 @@ const Precos = () => (
                     <span className={`${T.small} text-white/80`}>{it}</span>
                   </li>
                 ))}
+                <li className="flex items-start gap-3">
+                  <span className="inline-flex items-center justify-center w-[19px] h-[19px] rounded-full bg-nt-ouro/15 shrink-0 mt-[3px]">
+                    <Icon icon="solar:add-circle-bold" width={15} className="text-nt-ouro" />
+                  </span>
+                  <span className={`${T.small} font-semibold text-nt-ourolight`}>E muito mais</span>
+                </li>
               </ul>
 
               <CTAButton
@@ -120,6 +148,12 @@ const Precos = () => (
                   <span className={`${T.small} text-white/70`}>{it}</span>
                 </li>
               ))}
+              <li className="flex items-start gap-3">
+                <span className="inline-flex items-center justify-center w-[19px] h-[19px] rounded-full bg-white/10 shrink-0 mt-[3px]">
+                  <Icon icon="solar:add-circle-bold" width={15} className="text-white/55" />
+                </span>
+                <span className={`${T.small} font-semibold text-white/70`}>E muito mais</span>
+              </li>
             </ul>
 
             <CTAButton
