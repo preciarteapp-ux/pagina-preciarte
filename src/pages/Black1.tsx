@@ -1,25 +1,33 @@
-import Hero from '@/components/black/secoes1/Hero';
-import Beneficios from '@/components/black/secoes1/Beneficios';
-import Precos from '@/components/black/secoes1/Precos';
-import Depoimentos from '@/components/black/secoes1/Depoimentos';
-import Faq from '@/components/black/secoes1/Faq';
-import CtaFaixa from '@/components/black/secoes1/CtaFaixa';
-import Footer from '@/components/black/secoes1/Footer';
-import BotaoWhats from '@/components/black/BotaoWhats';
-import BarraFixa from '@/components/black/secoes1/BarraFixa';
+import Hero from '@/components/natal/Hero';
+import Beneficios from '@/components/natal/Beneficios';
+import Precos from '@/components/natal/Precos';
+import Depoimentos from '@/components/natal/Depoimentos';
+import Faq from '@/components/natal/Faq';
+import CtaFaixa from '@/components/natal/CtaFaixa';
+import Footer from '@/components/natal/Footer';
+import BotaoWhats from '@/components/natal/BotaoWhats';
+import BarraFixa from '@/components/natal/BarraFixa';
+import { Fita } from '@/components/natal/ui';
 
 /**
- * /black1 — Esquenta Black Friday, estrutura curta (herdada da LP1).
+ * /black1 — promoção de Natal.
  *
- * Mesma identidade da /black, ângulo diferente: lá a entrada é a
- * aritmética do erro, aqui é a decisão adiada. Assim o teste A/B
- * compara argumento, e não só layout.
+ * A rota continua /black1 de propósito: é o endereço que já está em anúncio,
+ * em link de vendedora e no histórico do pixel. Trocar o caminho para /natal
+ * quebraria tudo isso para ganhar um nome mais bonito.
  *
- * Como na /black, sem SEOHead, e o WhatsApp é o BotaoWhats próprio —
- * os motivos estão documentados em src/pages/Black.tsx.
+ * O que mudou em 07/12/2026 foi a roupa: a página saiu do Esquenta Black
+ * Friday e virou Natal. A estrutura é a mesma, e os componentes vieram para
+ * `components/natal/` como cópia — `components/black/secoes1/` continua
+ * servindo a /black, que segue em Black Friday, e editar lá mudaria as duas.
+ *
+ * Como na /black, sem SEOHead, e o WhatsApp é o BotaoWhats próprio — os
+ * motivos estão documentados em src/pages/Black.tsx.
  */
 const Black1 = () => (
-  <div className="min-h-screen font-bfbody bg-bf-ink text-white">
+  <div className="min-h-screen font-ntbody bg-nt-pinho text-white">
+    {/* Fita de bengala doce fechando o topo e o pé da página. */}
+    <Fita />
     <main>
       <Hero />
       <Beneficios />
@@ -29,6 +37,7 @@ const Black1 = () => (
       <CtaFaixa />
     </main>
     <Footer />
+    <Fita />
     <BotaoWhats trackId="black1-whatsapp" />
     <BarraFixa />
   </div>

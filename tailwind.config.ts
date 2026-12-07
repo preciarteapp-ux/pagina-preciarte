@@ -23,6 +23,8 @@ export default {
         bf: ['Sora', 'system-ui', 'sans-serif'],
         bfbody: ['"DM Sans"', 'system-ui', 'sans-serif'],
         ap: ['Poppins', 'system-ui', 'sans-serif'],
+        nt: ['Sora', 'system-ui', 'sans-serif'],
+        ntbody: ['"DM Sans"', 'system-ui', 'sans-serif'],
       },
       maxWidth: {
         'lp5-container': '1200px',
@@ -44,6 +46,9 @@ export default {
         'ap-container': '1180px',
         'ap-narrow': '1000px',
         'ap-prose': '720px',
+        'nt-container': '1200px',
+        'nt-narrow': '1020px',
+        'nt-prose': '760px',
       },
       colors: {
         border: "hsl(var(--border))",
@@ -149,6 +154,34 @@ export default {
           gold: "#D4AF37",       // dourado principal — 9,4:1 sobre ink
           goldlight: "#E8C06A",  // fim do gradiente — 11,5:1
           goldhi: "#F2D98B",     // realce
+        },
+        /**
+         * NT — /black1 em tema de Natal. Verde-pinheiro no fundo, dourado
+         * quente e vermelho de Natal.
+         *
+         * Duas armadilhas, as mesmas de sempre:
+         * · `ouro` tem 1,7:1 sobre o `neve` e REPROVA no claro — ali o
+         *   dourado legivel e o `bronze` (5,4:1).
+         * · `vermelho` nao aceita rotulo branco (4,4:1). Quem aceita e o
+         *   `rubi` (7,6:1), e e so ele que vai em botao vermelho.
+         * Botao dourado leva rotulo `tinta`, nunca branco.
+         */
+        nt: {
+          pinho: "#07160F",      // fundo — branco por cima da 18,6:1
+          musgo: "#0E2419",      // card sobre o escuro
+          abeto: "#143024",      // card de preco
+          linha: "#1E4232",      // borda no escuro
+          neve: "#F4F1E9",       // secao clara
+          chip: "#FFFEF9",       // chip sobre o neve
+          tinta: "#11190F",      // texto no claro — 15,9:1
+          suave: "#4E5A4E",      // secundario no claro — 6,4:1
+          bronze: "#7A5E14",     // dourado legivel no CLARO — 5,4:1
+          ouro: "#E3B341",       // dourado no escuro — 9,5:1
+          ourolight: "#F0CE74",  // fim do gradiente — 12,2:1
+          ourohi: "#F7E4AC",     // realce
+          vermelho: "#E05757",   // vermelho legivel no escuro — 5,0:1
+          rubi: "#9B2B2B",       // o unico vermelho com rotulo branco — 7,6:1
+          pinheiro: "#1F5E3C",   // verde com rotulo branco — 7,7:1
         },
         /**
          * AP — /apresentacao. Clara, com o rosa REAL do app (#D46A92), para a
