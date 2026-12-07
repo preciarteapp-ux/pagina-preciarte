@@ -14,7 +14,26 @@
     <link rel="canonical" href="https://lp.preciarte.com.br/" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!--
+      A folha de fontes do Google era a UNICA coisa no <head> que segurava a
+      primeira pintura: por ser um <link rel="stylesheet">, o navegador nao
+      desenha nada antes de resolver DNS, TLS e baixar o arquivo de outro
+      dominio — num 4G isso e meio segundo de tela branca.
+
+      O truque do media="print": o navegador baixa a folha em prioridade
+      baixa e sem bloquear, e o onload a promove para "all" quando chega. O
+      <noscript> cobre quem esta sem JavaScript.
+
+      A URL ja tem display=swap, entao o texto aparece na fonte do sistema e
+      troca quando a tipografia carrega. Melhor um piscar de fonte do que
+      meio segundo de nada.
+    -->
+    <link rel="stylesheet" media="print" onload="this.media='all'"
+          href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap">
+    <noscript>
+      <link rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap">
+    </noscript>
     <title>PreciArte - Sistema de Precificação para Papelarias Personalizadas</title>
     <meta name="description" content="Sistema completo para papelarias personalizadas: calcule preços, crie orçamentos profissionais, gerencie clientes e aumente seu lucro em até 40%. Teste grátis!">
     <meta name="author" content="PreciArte" />
