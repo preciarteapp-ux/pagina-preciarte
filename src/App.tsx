@@ -3,26 +3,38 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Index from "./pages/Index";
-import LP1 from "./pages/LP1";
-import FAQ from "./pages/FAQ";
-import LP2 from "./pages/LP2";
-import LP3 from "./pages/LP3";
-import Quiz from "./pages/Quiz";
-import Tiktok from "./pages/Tiktok";
-import LP4 from "./pages/LP4";
-import LP5 from "./pages/LP5";
-import LP6 from "./pages/LP6";
-import LP7 from "./pages/LP7";
-import Mae from "./pages/Mae";
-import Trial from "./pages/Trial";
-import Black from "./pages/Black";
-import Black1 from "./pages/Black1";
-import Apresentacao from "./pages/Apresentacao";
-import Obrigado from "./pages/Obrigado";
-import NotFound from "./pages/NotFound";
-import { useEffect } from "react";
+import { useEffect, lazy, Suspense } from "react";
 import { persistUtmsFromUrl, persistAllParamsFromUrl } from "@/lib/checkout";
+
+/**
+ * Cada pagina num pedaco proprio.
+ *
+ * Antes era um pacote so com as dezoito paginas: quem abria a /black1
+ * baixava e processava tambem a /mae, o quiz, as LP1 a LP7 e a /trial —
+ * 901 KB de JavaScript para usar uma fracao disso. Num celular em 4G, e
+ * esse processamento que segura a primeira pintura.
+ *
+ * Com lazy() o navegador baixa so a rota pedida. O preco e um pedido a
+ * mais por rota, que e barato perto do que se deixa de baixar.
+ */
+const Index = lazy(() => import("./pages/Index"));
+const LP1 = lazy(() => import("./pages/LP1"));
+const FAQ = lazy(() => import("./pages/FAQ"));
+const LP2 = lazy(() => import("./pages/LP2"));
+const LP3 = lazy(() => import("./pages/LP3"));
+const Quiz = lazy(() => import("./pages/Quiz"));
+const Tiktok = lazy(() => import("./pages/Tiktok"));
+const LP4 = lazy(() => import("./pages/LP4"));
+const LP5 = lazy(() => import("./pages/LP5"));
+const LP6 = lazy(() => import("./pages/LP6"));
+const LP7 = lazy(() => import("./pages/LP7"));
+const Mae = lazy(() => import("./pages/Mae"));
+const Trial = lazy(() => import("./pages/Trial"));
+const Black = lazy(() => import("./pages/Black"));
+const Black1 = lazy(() => import("./pages/Black1"));
+const Apresentacao = lazy(() => import("./pages/Apresentacao"));
+const Obrigado = lazy(() => import("./pages/Obrigado"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
 
@@ -38,6 +50,12 @@ const App = () => {
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        {/*
+          Sem tela de carregando: o fallback aparece por um instante entre o
+          pacote principal e o da rota, e piscar um spinner nesse intervalo
+          chama mais atencao para a espera do que o proprio branco.
+        */}
+        <Suspense fallback={null}>
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/lp1" element={<LP1 />} />
@@ -59,6 +77,7 @@ const App = () => {
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </Suspense>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
