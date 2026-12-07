@@ -1,5 +1,6 @@
 import Hero from '@/components/natal/Hero';
 import Beneficios from '@/components/natal/Beneficios';
+import Sistema from '@/components/natal/Sistema';
 import Precos from '@/components/natal/Precos';
 import Depoimentos from '@/components/natal/Depoimentos';
 import Faq from '@/components/natal/Faq';
@@ -31,6 +32,9 @@ const Black1 = () => (
     <main>
       <Hero />
       <Beneficios />
+      {/* As telas reais vêm depois do "o que muda": primeiro o problema que
+          ela reconhece, só então a prova de que o sistema resolve. */}
+      <Sistema />
       <Precos />
       <Depoimentos />
       <Faq />
